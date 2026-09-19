@@ -9,6 +9,7 @@ import { WorkModule } from './work/work.module';
 import { AttendanceModule } from './attendance/attendance.module';
 import { ExportsModule } from './exports/exports.module';
 import { AnalyticsModule } from './analytics/analytics.module';
+import { McpModule } from './mcp/mcp.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { AnalyticsModule } from './analytics/analytics.module';
     AttendanceModule,
     ExportsModule,
     AnalyticsModule,
+    McpModule,
   ],
   providers: [PrismaService],
   exports: [PrismaService],

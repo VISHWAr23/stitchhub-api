@@ -41,7 +41,14 @@ async function initializeApp() {
       origin: true,
       methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
       credentials: true,
-      allowedHeaders: ['Content-Type', 'Authorization', 'Accept', 'X-Requested-With'],
+      allowedHeaders: [
+        'Content-Type',
+        'Authorization',
+        'Accept',
+        'X-Requested-With',
+        'X-API-Key',
+        'x-api-key',
+      ],
     });
 
     await app.init();
@@ -49,9 +56,18 @@ async function initializeApp() {
   }
 }
 
+// Normalize /api/mcp to /mcp for Vercel serverless environment
+expressApp.use((req, res, next) => {
+  if (req.url.startsWith('/api/mcp')) {
+    req.url = req.url.replace('/api/mcp', '/mcp');
+  }
+  next();
+});
+
 // Initialize on module load
 initializeApp();
 
 // Export the Express app for Vercel
 module.exports = expressApp;
 export default expressApp;
+
