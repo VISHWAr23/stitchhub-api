@@ -3,7 +3,7 @@
 Backend API and Model Context Protocol (MCP) server for **StitchHub ERP**, built with **NestJS**, **TypeScript**, **Prisma ORM**, and **PostgreSQL**.
 
 - **Live API:** https://tex-server.vercel.app
-- **Client Repository:** [`VISHWAr23/tex`](https://github.com/VISHWAr23/tex)
+- **Client Repository:** [`VISHWAr23/stitchhub-erp`](https://github.com/VISHWAr23/stitchhub-erp)
 
 ---
 
